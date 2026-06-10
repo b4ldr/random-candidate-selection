@@ -70,7 +70,7 @@ for C_str in candidate_lines:
   if run_including_selection:
     C_with_D_str = C_str + "/" + D_str
     C_with_D_hex = hexify(C_with_D_str)
-    C_with_D_hash = hashlib.sha256(C_with_D_hex.encode("utf-8"))
+    C_with_D_hash = hashlib.sha256(C_with_D_str.encode("utf-8"))
     C_info.append([C_str, C_hex, C_with_D_str, C_with_D_hex, \
       C_with_D_hash.hexdigest()])
   else:
@@ -83,11 +83,11 @@ if run_including_selection:
     f"Hex of D is '{D_hex}'\n" + \
     "The first line in the list is the name with D appended.\n" + \
     "The second line is the hash of that.\n" + \
-    "The list is sorted by the hash values, descending.\n"
+    "The list is sorted by the hash values, ascending.\n"
   print(header_to_print)
   selected = []
   # Sort by the hex of C_with_D_hash
-  for this_info in sorted(C_info, key=lambda a: a[4], reverse=True):
+  for this_info in sorted(C_info, key=lambda a: a[4]):
     # Decrement S for each name that is selected
     if S > 0:
       selected.append(this_info[0])
